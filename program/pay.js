@@ -1,7 +1,7 @@
 /* POV Program checkout panel: renders into every [data-pov-pay] element.
-   Stitch payment links go in window.POV_PROGRAM_PAY = {launch:'',accelerate:'',dominate:''} */
+   Paystack payment links go in window.POV_PROGRAM_PAY = {launch:'',accelerate:'',dominate:''} */
 (function(){
-  var T={launch:{n:'Launch',w:'up to 5 salespeople',r:'Up to 5',p:1999},accelerate:{n:'Accelerate',w:'up to 12 salespeople',r:'Up to 12',p:2999},dominate:{n:'Dominate',w:'unlimited salespeople',r:'Unlimited',p:4499}};
+  var T={launch:{n:'Launch',w:'up to 5 salespeople',r:'Up to 5 salespeople',p:1999}};
   var fmt=function(n){return 'R'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')};
   var AP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8C6.9 7.3 5.5 8.2 4.7 9.6c-1.6 2.8-.4 7 1.2 9.2.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.2.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.7zM14.1 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg>';
   var G='<svg viewBox="0 0 24 24"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14a6 6 0 0 1 0-3.9V7.5H3.1a10 10 0 0 0 0 9z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.5l3.3 2.6C7.2 7.7 9.4 5.9 12 5.9z"/></svg>';
@@ -33,14 +33,14 @@
   function ev(name,params,fb){try{if(window.gtag)gtag('event',name,params)}catch(_){}try{if(window.fbq&&fb)fbq('track',fb,params)}catch(_){}}
   var started=false;
   function mount(box){
-    var cur=box.getAttribute('data-tier')||'accelerate',dep='New vehicles';
+    var cur=box.getAttribute('data-tier')||'launch',dep='New vehicles';
     try{var bq=new URLSearchParams(location.search).get('buy');if(T[bq])cur=bq}catch(_){}
     box.innerHTML='<div class="pvp"><div class="pvp-h"><b>Choose &amp; pay</b><span>Per department<br> · per month</span></div>'
-      +'<div class="pvp-t" role="group" aria-label="Package">'+Object.keys(T).map(function(k){return '<button type="button" data-t="'+k+'">'+T[k].n+'<b>'+fmt(T[k].p)+'</b>'+T[k].r+'</button>'}).join('')+'</div>'
+      +'<div class="pvp-t" role="group" aria-label="Package" style="grid-template-columns:repeat('+Object.keys(T).length+',1fr)">'+Object.keys(T).map(function(k){return '<button type="button" data-t="'+k+'">'+T[k].n+'<b>'+fmt(T[k].p)+'</b>'+T[k].r+'</button>'}).join('')+'</div>'
       +'<div class="pvp-s" role="group" aria-label="Department"><button type="button" data-d="New vehicles">New vehicles</button><button type="button" data-d="Pre-owned">Pre-owned</button></div>'
       +'<form novalidate><input data-f="dl" autocomplete="organization" placeholder="Dealership" maxlength="80" aria-label="Dealership"><input data-f="nm" autocomplete="name" placeholder="Your name" maxlength="60" aria-label="Your name"><input data-f="ph" type="tel" autocomplete="tel" placeholder="Mobile number" maxlength="20" aria-label="Mobile number">'
       +'<p class="pvp-m" aria-live="polite"></p><button class="pvp-go" type="submit">'+AP+'Pay <span class="pvp-a"></span></button></form>'
-      +'<div class="pvp-l" aria-label="Payment methods"><span>'+AP.replace('<svg ','<svg class="ap" ')+'Pay</span><span>'+G+'Pay</span><span class="visa">VISA</span><span>'+MC+'<em>mastercard</em></span><span class="st">stitch</span></div>'
+      +'<div class="pvp-l" aria-label="Payment methods"><span>'+AP.replace('<svg ','<svg class="ap" ')+'Pay</span><span class="visa">VISA</span><span>'+MC+'<em>mastercard</em></span><span class="st">paystack</span></div>'
       +'<p class="pvp-f">Monthly · <a href="'+root+'legal.html#refunds">Terms &amp; cancellations</a></p></div>';
     var $=function(s){return box.querySelector(s)};
     function pick(t){cur=t;$('.pvp-a').textContent=fmt(T[t].p);box.querySelectorAll('.pvp-t button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===t)})}
@@ -49,7 +49,7 @@
     box.querySelectorAll('.pvp-t button').forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.t);begin()})});
     box.querySelectorAll('.pvp-s button').forEach(function(b){b.addEventListener('click',function(){setDep(b.dataset.d)})});
     box.querySelectorAll('input').forEach(function(i){i.addEventListener('focus',begin)});
-    pick(cur);setDep(dep);
+    if(!T[cur])cur=Object.keys(T)[0];pick(cur);setDep(dep);
     box._pick=pick;
     $('form').addEventListener('submit',function(e){e.preventDefault();var g=function(f){return $('[data-f='+f+']').value.trim()},m=$('.pvp-m');
       if(!g('dl')||!g('nm')||!g('ph')){m.style.color='#f2a08a';m.textContent='Please fill in all three.';return}
