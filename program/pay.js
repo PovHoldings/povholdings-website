@@ -26,7 +26,26 @@
   +'.pvp-l svg{height:16px;width:auto}.pvp-l .ap path{fill:#000}.pvp-l .mc{height:17px}.pvp-l em{font:600 11px/1 Manrope,sans-serif;font-style:normal;color:#111}'
   +'.pvp-l .visa{font:italic 900 15px/1 Arial,Helvetica,sans-serif;color:#1A1F71}.pvp-l .st{font:800 14px/1 Manrope,sans-serif;letter-spacing:-.02em}'
   +'@media (max-width:480px){.pvp-h{display:block}.pvp-h span{display:block;text-align:left;margin-top:8px}.pvp-h span br{display:none}}'
-  +'.pvp-f{color:#8d8980;font-size:12px;text-align:center;margin:12px 0 0}.pvp-f a{color:#cfcbc2}';
+  +'.pvp-f{color:#8d8980;font-size:12px;text-align:center;margin:12px 0 0}.pvp-f a{color:#cfcbc2}'
+  +'.pvp-2[hidden],.pvp-1[hidden]{display:none}.pvp-2 .pvp-h{display:flex!important;justify-content:space-between;align-items:center}'
+  +'.pvp-back{border:0;background:none;color:#cfcbc2;font:700 13px/1 Manrope,sans-serif;cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px}'
+  +'.pvp-sum{margin-top:16px;border-radius:18px;background:#0f0f12;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);padding:6px 16px}'
+  +'.pvp-sum div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid rgba(255,255,255,.07);font-size:14px;line-height:1.35}.pvp-sum div:first-child{border-top:0}'
+  +'.pvp-sum span{color:#8d8980;white-space:nowrap}.pvp-sum b{font-weight:700;text-align:right;color:#f5f2ea}'
+  +'.pvp-sum .tot{padding:14px 0}.pvp-sum .tot span{color:#f5f2ea;font-weight:800}.pvp-sum .tot b{font:800 22px/1 Manrope,sans-serif;color:#ff8c1a}'
+  +'.pvp-lbl{margin:18px 0 10px;font:800 11px/1 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8d8980}'
+  +'.pvp-pm{display:grid;grid-template-columns:1fr 1fr;gap:8px}'
+  +'.pvp-pm button{display:flex;align-items:center;gap:10px;min-height:58px;padding:10px 14px;border-radius:16px;border:0;background:#0f0f12;color:#f5f2ea;font:700 14.5px/1.2 Manrope,sans-serif;text-align:left;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);-webkit-tap-highlight-color:transparent}'
+  +'.pvp-pm button i{flex:none;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.3)}'
+  +'.pvp-pm button[aria-checked=true]{box-shadow:inset 0 0 0 2px #ff8c1a;background:rgba(255,140,26,.1)}.pvp-pm button[aria-checked=true] i{box-shadow:inset 0 0 0 5px #ff8c1a}'
+  +'.pvp-pm small{display:block;color:#8d8980;font:600 11.5px/1.2 Manrope,sans-serif;margin-top:3px}.pvp-pm svg{width:15px;height:15px;fill:currentColor;position:relative;top:2px}'
+  +'.pvp-2 .pvp-go{margin-top:16px}'
+  +'.pvp-inv{margin-top:14px;border-radius:16px;background:#0f0f12;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}'
+  +'.pvp-inv summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;font:700 14px/1.3 Manrope,sans-serif;color:#cfcbc2}.pvp-inv summary::-webkit-details-marker{display:none}'
+  +'.pvp-inv summary b{color:#ff8c1a;white-space:nowrap}.pvp-inv[open] summary b{color:#8d8980}'
+  +'.pvp-inv .in{display:grid;gap:10px;padding:0 16px 16px}.pvp-inv button{height:48px;border-radius:999px;border:0;background:#f5f2ea;color:#0d0d0f;font:800 14.5px/1 Manrope,sans-serif;cursor:pointer}'
+  +'.pvp-inv p{margin:0;font-size:13px;color:#8d8980}'
+  +'@media (max-width:380px){.pvp-pm{grid-template-columns:1fr}}';
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
   var root=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/program\/pay\.js.*$/,''):'/';
   var attr={};try{var q=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign','utm_content','fbclid'].forEach(function(k){if(q.get(k))attr[k]=q.get(k)})}catch(_){}
@@ -35,13 +54,13 @@
   function mount(box){
     var cur=box.getAttribute('data-tier')||'launch',dep='New vehicles';
     try{var bq=new URLSearchParams(location.search).get('buy');if(T[bq])cur=bq}catch(_){}
-    box.innerHTML='<div class="pvp"><div class="pvp-h"><b>Choose &amp; pay</b><span>Per department<br> · per month</span></div>'
+    box.innerHTML='<div class="pvp"><div class="pvp-1"><div class="pvp-h"><b>Choose &amp; pay</b><span>Per department<br> · per month</span></div>'
       +'<div class="pvp-t" role="group" aria-label="Package" style="grid-template-columns:repeat('+Object.keys(T).length+',1fr)">'+Object.keys(T).map(function(k){return '<button type="button" data-t="'+k+'">'+T[k].n+'<b>'+fmt(T[k].p)+'</b>'+T[k].r+'</button>'}).join('')+'</div>'
       +'<div class="pvp-s" role="group" aria-label="Department"><button type="button" data-d="New vehicles">New vehicles</button><button type="button" data-d="Pre-owned">Pre-owned</button></div>'
       +'<form novalidate><input data-f="dl" autocomplete="organization" placeholder="Dealership" maxlength="80" aria-label="Dealership"><input data-f="nm" autocomplete="name" placeholder="Your name" maxlength="60" aria-label="Your name"><input data-f="ph" type="tel" autocomplete="tel" placeholder="Mobile number" maxlength="20" aria-label="Mobile number">'
-      +'<p class="pvp-m" aria-live="polite"></p><button class="pvp-go" type="submit">'+AP+'Pay <span class="pvp-a"></span></button></form>'
+      +'<p class="pvp-m" aria-live="polite"></p><button class="pvp-go" type="submit">Continue to checkout · <span class="pvp-a"></span></button></form>'
       +'<div class="pvp-l" aria-label="Payment methods"><span>'+AP.replace('<svg ','<svg class="ap" ')+'Pay</span><span class="visa">VISA</span><span>'+MC+'<em>mastercard</em></span><span class="st">paystack</span></div>'
-      +'<p class="pvp-f">Monthly · <a href="'+root+'legal.html#refunds">Terms &amp; cancellations</a></p></div>';
+      +'<p class="pvp-f">Monthly · <a href="'+root+'legal.html#refunds">Terms &amp; cancellations</a></p></div><div class="pvp-2" hidden></div></div>';
     var $=function(s){return box.querySelector(s)};
     function pick(t){cur=t;$('.pvp-a').textContent=fmt(T[t].p);box.querySelectorAll('.pvp-t button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===t)})}
     function setDep(d){dep=d;box.querySelectorAll('.pvp-s button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.d===d)})}
@@ -51,17 +70,42 @@
     box.querySelectorAll('input').forEach(function(i){i.addEventListener('focus',begin)});
     if(!T[cur])cur=Object.keys(T)[0];pick(cur);setDep(dep);
     box._pick=pick;
+    var PM=[{k:'apple',n:'Apple Pay',d:'Face ID or Touch ID',ic:AP},{k:'card',n:'Card',d:'Visa or Mastercard'},{k:'eft',n:'Instant EFT',d:'Pay from your bank'},{k:'capitec',n:'Capitec Pay',d:'Approve in your app'}];
+    var pm=/iPhone|iPad|Macintosh/.test(navigator.userAgent)?'apple':'card',info={};
+    function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+    function step2(){var x=T[cur],two=$('.pvp-2');
+      two.innerHTML='<div class="pvp-h"><b>Checkout</b><button type="button" class="pvp-back">Edit details</button></div>'
+        +'<div class="pvp-sum"><div><span>Package</span><b>POV Program · '+x.n+'<br><small style="color:#8d8980;font-weight:600">'+x.r+' · per department</small></b></div>'
+        +'<div><span>Department</span><b>'+esc(dep)+'</b></div><div><span>Dealership</span><b>'+esc(info.dl)+'</b></div><div><span>Contact</span><b>'+esc(info.nm)+' · '+esc(info.ph)+'</b></div>'
+        +'<div><span>Billing</span><b>Monthly · no setup fee</b></div><div class="tot"><span>Total today</span><b>'+fmt(x.p)+'</b></div></div>'
+        +'<p class="pvp-lbl">Payment method</p><div class="pvp-pm" role="radiogroup" aria-label="Payment method">'
+        +PM.map(function(o){return '<button type="button" role="radio" data-pm="'+o.k+'"><i></i><span>'+(o.ic?o.ic+' ':'')+o.n+'<small>'+o.d+'</small></span></button>'}).join('')+'</div>'
+        +'<button class="pvp-go pvp-pay" type="button">Pay '+fmt(x.p)+' securely</button>'
+        +'<p class="pvp-f">Secure checkout by Paystack. You confirm your <span class="pmn"></span> payment on the next screen. Billed monthly · <a href="'+root+'legal.html#refunds">Terms &amp; cancellations</a></p>'
+        +'<details class="pvp-inv"><summary><span>Prefer to pay by EFT on invoice?</span><b>Request invoice</b></summary><div class="in"><input data-f="em" type="email" autocomplete="email" placeholder="Email for the invoice" maxlength="80" aria-label="Email for the invoice"><button type="button" class="pvp-ib">Send invoice request</button><p class="pvp-im" aria-live="polite">We email your invoice within one working day.</p></div></details>';
+      function setPm(k){pm=k;two.querySelectorAll('[data-pm]').forEach(function(b){b.setAttribute('aria-checked',b.dataset.pm===k)});var o=PM.filter(function(p){return p.k===k})[0];two.querySelector('.pmn').textContent=o.n}
+      two.querySelectorAll('[data-pm]').forEach(function(b){b.addEventListener('click',function(){setPm(b.dataset.pm)})});setPm(pm);
+      two.querySelector('.pvp-back').addEventListener('click',function(){two.hidden=true;$('.pvp-1').hidden=false;box.scrollIntoView({block:'center'})});
+      two.querySelector('.pvp-pay').addEventListener('click',function(){
+        ev('add_payment_info',{item_name:'POV Program '+x.n,value:x.p,currency:'ZAR',payment_type:pm},'AddPaymentInfo');
+        var link=(window.POV_PROGRAM_PAY||{})[cur];
+        if(link){location.href=link;return}
+        var tag=attr.utm_campaign?'\n[ad: '+attr.utm_campaign+']':'';
+        var txt='Hi POV, I want POV Program.\n\n'+x.n+' ('+x.w+') '+fmt(x.p)+'/month\n'+dep+'\nDealership: '+info.dl+'\nName: '+info.nm+'\nMobile: '+info.ph+'\nPay with: '+pm+tag;
+        ev('generate_lead',{method:'program_checkout',value:x.p,currency:'ZAR'},'Lead');
+        window.open('https://wa.me/27786880944?text='+encodeURIComponent(txt),'_blank','noopener')});
+      two.querySelector('.pvp-ib').addEventListener('click',function(){var em=two.querySelector('[data-f=em]').value.trim(),im=two.querySelector('.pvp-im');
+        if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){im.style.color='#f2a08a';im.textContent='Please enter a valid email address.';return}
+        var body='Please send an invoice for POV Program.\n\nPackage: '+x.n+' ('+x.w+') '+fmt(x.p)+' per month\nDepartment: '+dep+'\nDealership: '+info.dl+'\nName: '+info.nm+'\nMobile: '+info.ph+'\nInvoice email: '+em;
+        ev('generate_lead',{method:'invoice_request',value:x.p,currency:'ZAR'},'Lead');
+        location.href='mailto:marketing@povholdings.co.za?subject='+encodeURIComponent('Invoice request: POV Program, '+info.dl)+'&body='+encodeURIComponent(body);
+        im.style.color='#9be3b4';im.textContent='Your email app has opened with the request. Press send and we will email your invoice within one working day.'});
+      $('.pvp-1').hidden=true;two.hidden=false;
+      var r=box.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.4)box.scrollIntoView({behavior:'smooth',block:'start'});
+    }
     $('form').addEventListener('submit',function(e){e.preventDefault();var g=function(f){return $('[data-f='+f+']').value.trim()},m=$('.pvp-m');
       if(!g('dl')||!g('nm')||!g('ph')){m.style.color='#f2a08a';m.textContent='Please fill in all three.';return}
-      m.textContent='';var x=T[cur];
-      ev('add_payment_info',{item_name:'POV Program '+x.n,value:x.p,currency:'ZAR'},'AddPaymentInfo');
-      var link=(window.POV_PROGRAM_PAY||{})[cur];
-      if(link){location.href=link;return}
-      var tag=attr.utm_campaign?'\n[ad: '+attr.utm_campaign+']':'';
-      var txt='Hi POV, I want POV Program.\n\n'+x.n+' ('+x.w+') '+fmt(x.p)+'/month\n'+dep+'\nDealership: '+g('dl')+'\nName: '+g('nm')+'\nMobile: '+g('ph')+'\n\nPlease send my Apple Pay link.'+tag;
-      ev('generate_lead',{method:'program_checkout',value:x.p,currency:'ZAR'},'Lead');
-      window.open('https://wa.me/27786880944?text='+encodeURIComponent(txt),'_blank','noopener');
-      m.style.color='#9be3b4';m.textContent='Sent. Your Apple Pay link is on its way on WhatsApp.';
+      m.textContent='';info={dl:g('dl'),nm:g('nm'),ph:g('ph')};begin();step2();
     });
   }
   function init(){document.querySelectorAll('[data-pov-pay]').forEach(mount);
