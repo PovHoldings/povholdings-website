@@ -39,7 +39,7 @@
   +'.pvp-pm button i{flex:none;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.3)}'
   +'.pvp-pm button[aria-checked=true]{box-shadow:inset 0 0 0 2px #ff8c1a;background:rgba(255,140,26,.1)}.pvp-pm button[aria-checked=true] i{box-shadow:inset 0 0 0 5px #ff8c1a}'
   +'.pvp-pm small{display:block;color:#8d8980;font:600 11.5px/1.2 Manrope,sans-serif;margin-top:3px}.pvp-pm svg{width:15px;height:15px;fill:currentColor;position:relative;top:2px}'
-  +'.pvp-2 .pvp-go{margin-top:16px}'
+  +'.pvp-2 .pvp-go{margin-top:16px}.pvp-pm .pvp-sg{display:inline-block;margin-top:7px;padding:4px 8px;border-radius:999px;background:rgba(255,140,26,.14);color:#ffb066;font:800 10px/1.2 Manrope,sans-serif;font-style:normal;letter-spacing:.04em}'
   +'.pvp-inv{margin-top:14px;border-radius:16px;background:#0f0f12;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}'
   +'.pvp-inv summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;font:700 14px/1.3 Manrope,sans-serif;color:#cfcbc2}.pvp-inv summary::-webkit-details-marker{display:none}'
   +'.pvp-inv summary b{color:#ff8c1a;white-space:nowrap}.pvp-inv[open] summary b{color:#8d8980}'
@@ -70,28 +70,34 @@
     box.querySelectorAll('input').forEach(function(i){i.addEventListener('focus',begin)});
     if(!T[cur])cur=Object.keys(T)[0];pick(cur);setDep(dep);
     box._pick=pick;
-    var PM=[{k:'apple',n:'Apple Pay',d:'Face ID or Touch ID',ic:AP},{k:'card',n:'Card',d:'Visa or Mastercard'},{k:'eft',n:'Instant EFT',d:'Pay from your bank'},{k:'capitec',n:'Capitec Pay',d:'Approve in your app'}];
-    var pm=/iPhone|iPad|Macintosh/.test(navigator.userAgent)?'apple':'card',info={};
+    var PM=[{k:'paystack',n:'Paystack',d:'Card · Apple Pay · Instant EFT',sg:'Suggested: monthly subscription'},{k:'stitch',n:'Stitch',d:'Pay by bank',sg:'Suggested: 12 months upfront'}];
+    var YEAR=function(p){return Math.round(p*12*0.8)};
+    var pm='paystack',info={};
     function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
     function step2(){var x=T[cur],two=$('.pvp-2');
       two.innerHTML='<div class="pvp-h"><b>Checkout</b><button type="button" class="pvp-back">Edit details</button></div>'
         +'<div class="pvp-sum"><div><span>Package</span><b>POV Program · '+x.n+'<br><small style="color:#8d8980;font-weight:600">'+x.r+' · per department</small></b></div>'
         +'<div><span>Department</span><b>'+esc(dep)+'</b></div><div><span>Dealership</span><b>'+esc(info.dl)+'</b></div><div><span>Contact</span><b>'+esc(info.nm)+' · '+esc(info.ph)+'</b></div>'
-        +'<div><span>Billing</span><b>Monthly · no setup fee</b></div><div class="tot"><span>Total today</span><b>'+fmt(x.p)+'</b></div></div>'
+        +'<div><span>Billing</span><b class="pvp-bil">Monthly · no setup fee</b></div><div class="tot"><span>Total today</span><b class="pvp-tot">'+fmt(x.p)+'</b></div></div>'
         +'<p class="pvp-lbl">Payment method</p><div class="pvp-pm" role="radiogroup" aria-label="Payment method">'
-        +PM.map(function(o){return '<button type="button" role="radio" data-pm="'+o.k+'"><i></i><span>'+(o.ic?o.ic+' ':'')+o.n+'<small>'+o.d+'</small></span></button>'}).join('')+'</div>'
+        +PM.map(function(o){return '<button type="button" role="radio" data-pm="'+o.k+'"><i></i><span>'+o.n+'<small>'+o.d+'</small><em class="pvp-sg">'+o.sg+'</em></span></button>'}).join('')+'</div>'
         +'<button class="pvp-go pvp-pay" type="button">Pay '+fmt(x.p)+' securely</button>'
-        +'<p class="pvp-f">Secure checkout by Paystack. You confirm your <span class="pmn"></span> payment on the next screen. Billed monthly · <a href="'+root+'legal.html#refunds">Terms &amp; cancellations</a></p>'
+        +'<p class="pvp-f"><span class="pmn"></span> · <a href="'+root+'legal.html#refunds">Terms &amp; cancellations</a></p>'
         +'<details class="pvp-inv"><summary><span>Prefer to pay by EFT on invoice?</span><b>Request invoice</b></summary><div class="in"><input data-f="em" type="email" autocomplete="email" placeholder="Email for the invoice" maxlength="80" aria-label="Email for the invoice"><button type="button" class="pvp-ib">Send invoice request</button><p class="pvp-im" aria-live="polite">We email your invoice within one working day.</p></div></details>';
-      function setPm(k){pm=k;two.querySelectorAll('[data-pm]').forEach(function(b){b.setAttribute('aria-checked',b.dataset.pm===k)});var o=PM.filter(function(p){return p.k===k})[0];two.querySelector('.pmn').textContent=o.n}
+      function setPm(k){pm=k;two.querySelectorAll('[data-pm]').forEach(function(b){b.setAttribute('aria-checked',b.dataset.pm===k)});
+        var yr=k==='stitch',amt=yr?YEAR(x.p):x.p;
+        two.querySelector('.pvp-bil').textContent=yr?'12 months upfront · save 20%':'Monthly · no setup fee';
+        two.querySelector('.pvp-tot').textContent=fmt(amt);
+        two.querySelector('.pvp-pay').textContent=yr?'Pay '+fmt(amt)+' with Stitch':'Subscribe · '+fmt(amt)+'/month';
+        two.querySelector('.pmn').textContent=yr?'Secure bank payment by Stitch. Covers 12 months':'Secure monthly subscription by Paystack. Cancel anytime'}
       two.querySelectorAll('[data-pm]').forEach(function(b){b.addEventListener('click',function(){setPm(b.dataset.pm)})});setPm(pm);
       two.querySelector('.pvp-back').addEventListener('click',function(){two.hidden=true;$('.pvp-1').hidden=false;box.scrollIntoView({block:'center'})});
       two.querySelector('.pvp-pay').addEventListener('click',function(){
-        ev('add_payment_info',{item_name:'POV Program '+x.n,value:x.p,currency:'ZAR',payment_type:pm},'AddPaymentInfo');
-        var link=(window.POV_PROGRAM_PAY||{})[cur];
+        ev('add_payment_info',{item_name:'POV Program '+x.n,value:pm==='stitch'?YEAR(x.p):x.p,currency:'ZAR',payment_type:pm},'AddPaymentInfo');
+        var L=window.POV_PROGRAM_PAY||{},link=pm==='stitch'?L.stitch12:L[cur];
         if(link){location.href=link;return}
         var tag=attr.utm_campaign?'\n[ad: '+attr.utm_campaign+']':'';
-        var txt='Hi POV, I want POV Program.\n\n'+x.n+' ('+x.w+') '+fmt(x.p)+'/month\n'+dep+'\nDealership: '+info.dl+'\nName: '+info.nm+'\nMobile: '+info.ph+'\nPay with: '+pm+tag;
+        var txt='Hi POV, I want POV Program.\n\n'+x.n+' ('+x.w+') '+fmt(x.p)+'/month\n'+dep+'\nDealership: '+info.dl+'\nName: '+info.nm+'\nMobile: '+info.ph+'\nPay with: '+(pm==='stitch'?'Stitch, 12 months upfront '+fmt(YEAR(x.p)):'Paystack, monthly subscription')+tag;
         ev('generate_lead',{method:'program_checkout',value:x.p,currency:'ZAR'},'Lead');
         window.open('https://wa.me/27786880944?text='+encodeURIComponent(txt),'_blank','noopener')});
       two.querySelector('.pvp-ib').addEventListener('click',function(){var em=two.querySelector('[data-f=em]').value.trim(),im=two.querySelector('.pvp-im');
