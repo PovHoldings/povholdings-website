@@ -98,7 +98,7 @@
         if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){im.style.color='#f2a08a';im.textContent='Please enter a valid email address.';return}
         var body='Please send an invoice for POV Program.\n\nPackage: '+x.n+' ('+x.w+') '+fmt(x.p)+' per month\nDepartment: '+dep+'\nDealership: '+info.dl+'\nName: '+info.nm+'\nMobile: '+info.ph+'\nInvoice email: '+em;
         ev('generate_lead',{method:'invoice_request',value:x.p,currency:'ZAR'},'Lead');
-        location.href='mailto:marketing@povholdings.co.za?subject='+encodeURIComponent('Invoice request: POV Program, '+info.dl)+'&body='+encodeURIComponent(body);
+        location.href='mailto:info@povholdings.co.za?subject='+encodeURIComponent('Invoice request: POV Program, '+info.dl)+'&body='+encodeURIComponent(body);
         im.style.color='#9be3b4';im.textContent='Your email app has opened with the request. Press send and we will email your invoice within one working day.'});
       $('.pvp-1').hidden=true;two.hidden=false;
       var r=box.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.4)box.scrollIntoView({behavior:'smooth',block:'start'});
