@@ -24,7 +24,7 @@
   +'.pvp-l{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:14px}'
   +'.pvp-l span{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 10px;border-radius:8px;background:#fff;color:#111;font:600 13.5px/1 Manrope,sans-serif}'
   +'.pvp-l svg{height:16px;width:auto}.pvp-l .ap path{fill:#000}.pvp-l .mc{height:17px}.pvp-l em{font:600 11px/1 Manrope,sans-serif;font-style:normal;color:#111}'
-  +'.pvp-l .visa{font:italic 900 15px/1 Arial,Helvetica,sans-serif;color:#1A1F71}.pvp-l .st{font:800 14px/1 Manrope,sans-serif;letter-spacing:-.02em}'
+  +'.pvp-l .stl{font:800 14px/1 Manrope,sans-serif;letter-spacing:-.03em;color:#111}.pvp-l .visa{font:italic 900 15px/1 Arial,Helvetica,sans-serif;color:#1A1F71}.pvp-l .st{font:800 14px/1 Manrope,sans-serif;letter-spacing:-.02em}'
   +'@media (max-width:480px){.pvp-h{display:block}.pvp-h span{display:block;text-align:left;margin-top:8px}.pvp-h span br{display:none}}'
   +'.pvp-f{color:#8d8980;font-size:12px;text-align:center;margin:12px 0 0}.pvp-f a{color:#cfcbc2}'
   +'.pvp-2[hidden],.pvp-1[hidden]{display:none}.pvp-2 .pvp-h{display:flex!important;justify-content:space-between;align-items:center}'
@@ -59,7 +59,7 @@
       +'<div class="pvp-s" role="group" aria-label="Department"><button type="button" data-d="New vehicles">New vehicles</button><button type="button" data-d="Pre-owned">Pre-owned</button></div>'
       +'<form novalidate><input data-f="dl" autocomplete="organization" placeholder="Dealership" maxlength="80" aria-label="Dealership"><input data-f="nm" autocomplete="name" placeholder="Your name" maxlength="60" aria-label="Your name"><input data-f="ph" type="tel" autocomplete="tel" placeholder="Mobile number" maxlength="20" aria-label="Mobile number">'
       +'<p class="pvp-m" aria-live="polite"></p><button class="pvp-go" type="submit">Continue to checkout · <span class="pvp-a"></span></button></form>'
-      +'<div class="pvp-l" aria-label="Payment methods"><span>'+AP.replace('<svg ','<svg class="ap" ')+'Pay</span><span class="visa">VISA</span><span>'+MC+'<em>mastercard</em></span><span class="st">paystack</span></div>'
+      +'<div class="pvp-l" aria-label="Payment methods"><span>'+AP.replace('<svg ','<svg class="ap" ')+'Pay</span><span class="stl">stitch</span><span class="visa">VISA</span><span>'+MC+'<em>mastercard</em></span><span class="st">paystack</span></div>'
       +'<p class="pvp-f">Monthly · <a href="'+root+'legal.html#refunds">Terms &amp; cancellations</a></p></div><div class="pvp-2" hidden></div></div>';
     var $=function(s){return box.querySelector(s)};
     function pick(t){cur=t;$('.pvp-a').textContent=fmt(T[t].p);box.querySelectorAll('.pvp-t button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===t)})}
