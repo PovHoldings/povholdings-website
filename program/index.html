@@ -231,6 +231,19 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 16px}footer a{color:var(--grey);t
 .rvw-msg{min-height:1em;font-size:13px;color:#f2a08a}.rvw-note{font-size:12px;color:var(--dim)}.rvw-form .btn{height:48px;font-size:12px}
 @media (max-width:900px){.rvw{grid-template-columns:1fr}}
 @media (max-width:640px){.rvw-empty{padding:16px;gap:12px}.rvw-empty p{font-size:14px}.rvw-empty .btn{width:100%}.rvw article{padding:18px}}
+
+/* centred, single-column layout on every screen */
+.sec .w{text-align:center}
+.get{display:block!important}.get .phone{display:none!important}
+.list{display:flex!important;flex-wrap:wrap;justify-content:center;gap:8px;margin:22px auto 0!important;max-width:760px}
+.list li{display:block!important;padding:10px 15px!important;border:0!important;border-radius:999px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.list li i{display:none}.list li b{font-size:14px;font-weight:700}
+.pay{display:block!important;max-width:560px;margin-left:auto;margin-right:auto}.pay>.rv:first-child{margin-bottom:22px}.pay p{margin-left:auto;margin-right:auto}
+.pay [data-pov-pay]{text-align:left}
+.rvw-empty{max-width:560px;margin-left:auto!important;margin-right:auto!important;flex-direction:column;text-align:center}.rvw-empty .btn{width:100%}
+.rvw-form{margin-left:auto!important;margin-right:auto!important;text-align:left}.rvw-stars{justify-content:center}
+.rvw{text-align:left}
+@media (max-width:640px){footer .w{align-items:center;text-align:center}footer nav{justify-content:center}}
 </style>
 </head>
 <body>
@@ -276,7 +289,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 16px}footer a{color:var(--grey);t
 
 
   <section class="sec" id="reviews"><div class="w">
-    <div class="rv"><p class="k o">Reviews</p><h2 class="h2">Real-life <em>sales feedback.</em></h2></div>
+    <div class="rv"><p class="k o">Reviews</p><h2 class="h2">What our clients <em>say.</em></h2></div>
     <div class="rvw rv" id="rvList"></div>
     <div class="rvw-empty rv" id="rvEmpty"><p>Using POV Program? Tell other dealerships how it's going.</p><button class="btn line" type="button" id="rvOpen">Write a review <i>→</i></button></div>
     <form class="rvw-form rv" id="rvForm" hidden novalidate>
