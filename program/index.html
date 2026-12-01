@@ -218,6 +218,19 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 16px}footer a{color:var(--grey);t
 }
 
 .hero h1,.h2,.pay h3,.close h2{font-weight:700!important;letter-spacing:-.015em!important;line-height:1!important}
+
+.rvw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}.rvw:empty{display:none}
+.rvw article{padding:22px;border-radius:22px;background:var(--tile);box-shadow:inset 0 0 0 1px var(--hair)}
+.rvw .st{color:var(--o);letter-spacing:3px;font-size:14px}.rvw p{margin-top:10px;color:#e6e1d8;font-size:15px;line-height:1.5}.rvw small{display:block;margin-top:14px;color:var(--grey);font-size:12.5px;letter-spacing:.06em}
+.rvw-empty{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:24px;padding:20px 22px;border-radius:22px;background:var(--tile);box-shadow:inset 0 0 0 1px var(--hair)}
+.rvw-empty[hidden],.rvw-form[hidden]{display:none}.rvw-empty .btn.line{background:none}.rvw-empty p{color:#cfcbc2;font-size:15px}.rvw-empty .btn{height:46px;font-size:12px}
+.rvw-form{display:grid;gap:10px;max-width:560px;margin-top:20px;padding:20px;border-radius:22px;background:var(--tile);box-shadow:inset 0 0 0 1px var(--hair)}
+.rvw-form input,.rvw-form textarea{width:100%;box-sizing:border-box;border-radius:14px;border:1px solid var(--hair);background:#0f0f12;color:var(--ink);padding:13px 14px;font:500 15px/1.4 var(--sans);outline:none;resize:vertical}
+.rvw-form input:focus,.rvw-form textarea:focus{border-color:var(--o)}
+.rvw-stars{display:flex;gap:4px}.rvw-stars button{border:0;background:none;font-size:28px;line-height:1;color:#3a3a40;cursor:pointer;padding:2px}.rvw-stars button.on{color:var(--o)}
+.rvw-msg{min-height:1em;font-size:13px;color:#f2a08a}.rvw-note{font-size:12px;color:var(--dim)}.rvw-form .btn{height:48px;font-size:12px}
+@media (max-width:900px){.rvw{grid-template-columns:1fr}}
+@media (max-width:640px){.rvw-empty{padding:16px;gap:12px}.rvw-empty p{font-size:14px}.rvw-empty .btn{width:100%}.rvw article{padding:18px}}
 </style>
 </head>
 <body>
@@ -262,6 +275,21 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 16px}footer a{color:var(--grey);t
   </div></section>
 
 
+  <section class="sec" id="reviews"><div class="w">
+    <div class="rv"><p class="k o">Reviews</p><h2 class="h2">What dealers <em>say.</em></h2></div>
+    <div class="rvw rv" id="rvList"></div>
+    <div class="rvw-empty rv" id="rvEmpty"><p>Using POV Program? Tell other dealerships how it's going.</p><button class="btn line" type="button" id="rvOpen">Write a review <i>→</i></button></div>
+    <form class="rvw-form rv" id="rvForm" hidden novalidate>
+      <div class="rvw-stars" role="radiogroup" aria-label="Your rating"><button type="button" data-v="1" aria-label="1 star">★</button><button type="button" data-v="2" aria-label="2 stars">★</button><button type="button" data-v="3" aria-label="3 stars">★</button><button type="button" data-v="4" aria-label="4 stars">★</button><button type="button" data-v="5" aria-label="5 stars">★</button></div>
+      <input id="rvName" maxlength="60" placeholder="Your name" aria-label="Your name" autocomplete="name">
+      <input id="rvDealer" maxlength="80" placeholder="Dealership" aria-label="Dealership" autocomplete="organization">
+      <textarea id="rvText" maxlength="500" rows="3" placeholder="How is POV Program working for your team?" aria-label="Your review"></textarea>
+      <p class="rvw-msg" id="rvMsg" aria-live="polite"></p>
+      <button class="btn solid" type="submit">Send review <i>→</i></button>
+      <p class="rvw-note">Reviews are checked before they're published. Your name and dealership are shown with your review.</p>
+    </form>
+  </div></section>
+
   <section class="sec" id="pricing"><div class="w">
     <div class="pay" id="pay" style="margin-top:0">
       <div class="rv"><p class="k o">Sign up</p><h3>One minute. <em>Done.</em></h3><p>No setup fee. Pay 12 months upfront and save 20%.</p></div>
@@ -297,6 +325,23 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 16px}footer a{color:var(--grey);t
 <script>(function(){var h=document.querySelector('.hero-copy'),c=document.querySelector('.hero-cta'),pr=document.querySelector('.proof');if(!h||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var tk=false;
   function f(){tk=false;var y=scrollY,H=innerHeight;if(y>H*1.2)return;var k=Math.min(1,y/(H*.8));h.style.transform='translate3d(0,'+(-y*.35).toFixed(1)+'px,0)';h.style.opacity=(1-k*.9).toFixed(3);c.style.transform='translate3d(0,'+(-y*.18).toFixed(1)+'px,0)';pr.style.opacity=(1-k).toFixed(3)}
   addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(f)}},{passive:true});f()})();</script>
+<script>
+/* Approved POV Program reviews go here: {stars:5,text:'...',name:'...',dealer:'...'} */
+window.POV_PROGRAM_REVIEWS=[];
+(function(){var R=window.POV_PROGRAM_REVIEWS||[],list=document.getElementById('rvList'),f=document.getElementById('rvForm'),msg=document.getElementById('rvMsg'),r=0;
+  var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  list.innerHTML=R.map(function(x){return '<article><div class="st">'+'★'.repeat(x.stars||5)+'</div><p>&ldquo;'+esc(x.text)+'&rdquo;</p><small>'+esc(x.name)+(x.dealer?' · '+esc(x.dealer):'')+'</small></article>'}).join('');
+  var bs=[].slice.call(f.querySelectorAll('.rvw-stars button')),paint=function(v){bs.forEach(function(b){b.classList.toggle('on',+b.dataset.v<=v)})};
+  bs.forEach(function(b){b.addEventListener('click',function(){r=+b.dataset.v;paint(r)})});
+  document.getElementById('rvOpen').addEventListener('click',function(){f.hidden=false;f.classList.add('in');document.getElementById('rvEmpty').hidden=true;document.getElementById('rvName').focus()});
+  f.addEventListener('submit',function(e){e.preventDefault();var v=function(id){return document.getElementById(id).value.trim()};
+    if(!r){msg.textContent='Tap the stars to rate.';return}if(!v('rvName')||!v('rvText')){msg.textContent='Add your name and your review.';return}
+    var t='Hi POV, here is my POV Program review:\n\nRating: '+r+'/5\nName: '+v('rvName')+'\nDealership: '+v('rvDealer')+'\n\n'+v('rvText');
+    try{if(window.gtag)gtag('event','review_submitted',{item_name:'POV Program',rating:r})}catch(_){}
+    window.open('https://wa.me/27786880944?text='+encodeURIComponent(t),'_blank','noopener');
+    msg.style.color='#9be3b4';msg.textContent='Thank you. Send it on WhatsApp and we will publish it once checked.'});
+})();
+</script>
 <script src="pay.js?v=9"></script>
 <script src="../assistant.js" defer></script>
 </body>
