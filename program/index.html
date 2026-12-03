@@ -278,6 +278,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 16px}footer a{color:var(--grey);t
  .psn-list{grid-template-columns:1fr;gap:8px}.psn-list li{font-size:13.5px;padding:11px 12px}.psn-row{grid-template-columns:1fr}.psn-form input{height:52px}.psn-go{height:58px;font-size:17px}
  .psn-pay span{height:27px;padding:0 8px;font-size:12.5px}.psn-pay svg{height:14px}}
 @media (prefers-reduced-motion:reduce){.psn-go{animation:none}}
+.sbar.psn-off{opacity:0!important;transform:translateY(120%)!important;pointer-events:none!important;transition:opacity .25s,transform .25s}
 </style>
 </head>
 <body>
@@ -383,6 +384,18 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 16px}footer a{color:var(--grey);t
     <div class="row"><a class="btn solid" href="#pricing">Sign up <i>→</i></a></div>
   </section>
 </main>
+<script>
+addEventListener('DOMContentLoaded',function(){var c=document.querySelector('.psn'),b=document.querySelector('.sbar');if(!c||!b||!window.IntersectionObserver)return;
+new IntersectionObserver(function(e){b.classList.toggle('psn-off',e[0].isIntersecting)},{threshold:0.05}).observe(c)});
+</script>
+
+<script>
+(function(){function go(){if(location.hash!=='#personal')return;var c=document.querySelector('.psn');if(!c)return;var h=document.querySelector('.sh'),hh=h?h.offsetHeight:0,
+r=c.getBoundingClientRect(),top=r.top+scrollY-22,ht=r.height+22,vh=innerHeight-hh,y=ht<vh?top-hh-(vh-ht)/2:top-hh-14;
+document.documentElement.style.scrollBehavior='auto';scrollTo(0,Math.max(0,Math.round(y)));document.documentElement.style.scrollBehavior=''}
+addEventListener('load',function(){go();setTimeout(go,350)});addEventListener('hashchange',go);if(document.fonts)document.fonts.ready.then(go)})();
+</script>
+
 <script>
 (function(){var f=document.getElementById('psnForm');if(!f)return;var m=document.getElementById('psnMsg'),E=function(k){return f.elements.namedItem(k)};
 f.addEventListener('submit',function(e){e.preventDefault();var n=E('name').value.trim(),p=E('mobile').value.replace(/[^0-9+]/g,''),h=E('handle').value.trim().replace(/^@+/,'');
