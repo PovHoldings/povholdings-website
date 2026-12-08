@@ -974,7 +974,7 @@ section[id]{scroll-margin-top:84px}
 @media (max-width:820px){.ck{left:12px!important;right:12px!important;max-width:none;bottom:calc(76px + env(safe-area-inset-bottom))!important;padding:12px 14px!important}.ck p{font-size:12.5px;line-height:1.45;margin:0}}
 
 /* hero copy visible on the first screen */
-.hero-foot{gap:10px;padding-top:80px;bottom:0!important;padding-bottom:clamp(22px,4vh,40px);background:linear-gradient(180deg,transparent,rgba(10,10,12,.55) 45%,rgba(10,10,12,.85))}
+.hero-foot{gap:10px;padding-top:120px;bottom:0!important;padding-bottom:clamp(22px,4vh,40px);background:linear-gradient(180deg,transparent,rgba(10,10,12,.55) 45%,rgba(10,10,12,.85))}
 .intro .hero-h{margin:0;font:800 clamp(30px,3.6vw,54px)/1.02 var(--display);text-transform:uppercase;letter-spacing:-.005em;color:#f5f2ea;text-wrap:balance;max-width:16ch}
 .hero-trust{margin:0 0 6px;font-size:clamp(13px,1.1vw,15px);color:rgba(245,242,234,.82);letter-spacing:.01em}
 .intro .ctas{display:flex!important;gap:12px;flex-wrap:wrap;justify-content:center}
@@ -1006,8 +1006,8 @@ section[id]{scroll-margin-top:84px}
       <div class="povmark" id="povMark" aria-hidden="true">
         <span class="pm-top"></span><span class="pm-right"></span><span class="pm-bottom"></span><span class="pm-l1"></span><span class="pm-l2"></span>
       </div>
-      <div class="hero-copy sr" id="heroCopy">
-        <h1 id="heroH1"><span>Stock that</span><span>sells before</span><span>the viewing.</span></h1>
+      <div class="hero-copy sr" id="heroCopy" aria-hidden="true">
+        <div id="heroH1"><span>Stock that</span><span>sells before</span><span>the viewing.</span></div>
       </div>
       <div class="eco" id="eco" aria-label="The POV group">
         <svg class="eco-ring" id="ecoRing"><ellipse class="r1"/><ellipse class="r2"/></svg>
@@ -1017,6 +1017,7 @@ section[id]{scroll-margin-top:84px}
       <div class="tilt" id="tilt"><div class="layer car" id="carL" role="img" aria-label="Silver Porsche photographed front-on in a studio"><span class="sheen"></span></div></div>
       </div>
       <div class="hero-foot" id="heroFoot">
+        <h1 class="hero-h">Stock that sells before the viewing.</h1>
         <p class="hero-trust">100+ dealerships · all 9 provinces · edited within 24 hours</p>
         <div class="ctas">
           <a class="pill solid" href="#contact" data-cta="quote" data-place="hero">Get a quote <i>→</i></a>
