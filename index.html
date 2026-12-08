@@ -24,7 +24,6 @@ if(last&&!home&&nav!=='back_forward'&&Date.now()-last.t<3*3600e3&&!/[?&]home\b/.
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Dealership stock photography, video and content across South Africa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -219,21 +218,10 @@ footer{border-top:1px solid var(--hair);padding-block:34px calc(34px + 96px)}
 .ck[hidden]{display:none}
 .ck-row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 
-.alrt{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.6);animation:subFade .4s ease}
-.alrt[hidden]{display:none}
-.alrt-card{position:relative;width:100%;max-width:460px;box-sizing:border-box;background:linear-gradient(160deg,#171717,#0c0c0c);border:1px solid var(--hair);border-radius:24px;padding:34px 30px 26px;box-shadow:0 30px 90px rgba(0,0,0,.7);animation:subIn .55s cubic-bezier(.2,.8,.2,1)}
-.alrt-card h3{font:600 clamp(28px,6vw,36px)/1.05 var(--sans);letter-spacing:-.02em;margin:10px 0 10px;color:var(--ink)}
-.alrt-p{color:#cfcbc2;font-size:15px;margin:0 0 20px}
 #subForm{display:flex;gap:10px;flex-wrap:wrap;background:none;box-shadow:none;border-radius:0;padding:0}
 #subEmail{flex:1 1 200px;min-width:0;height:48px;border-radius:999px;border:1px solid var(--hair);background:#151517;color:var(--ink);padding:0 20px;font:500 16px var(--sans);outline:none;transition:border-color .2s}
 #subEmail:focus{border-color:rgba(255,255,255,.5)}
 #subForm .pill{flex:0 0 auto}
-.alrt-msg{min-height:1em;font-size:14px;margin:12px 0 0;color:#cfcbc2}
-.alrt-msg.err{color:#f2a08a}
-.alrt-fine{font-size:12px;color:var(--grey);margin:6px 0 0}
-.alrt-fine a{color:inherit;text-decoration:underline;text-underline-offset:3px}
-.alrt-x{position:absolute;top:12px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:var(--grey);font-size:24px;line-height:1;cursor:pointer;transition:color .2s,background .2s}
-.alrt-x:hover{color:var(--ink);background:rgba(255,255,255,.06)}
 @keyframes subFade{from{opacity:0}}
 @keyframes subIn{from{opacity:0;transform:translateY(20px) scale(.97)}}
 @media (max-width:480px){#subForm .pill{width:100%;justify-content:center}}
@@ -325,7 +313,7 @@ footer{border-top:1px solid var(--hair);padding-block:34px calc(34px + 96px)}
 :root{--bgimg:url("work/hero-car.webp");--cut:url("work/hero-cut.webp")}
 /* portrait phones get a portrait-composed photo so the whole car fits the screen */
 @media (max-aspect-ratio:3/4){:root{--bgimg:url("work/hero-car-m.webp");--cut:url("work/hero-cut-m.webp")}.layer{background-position:50% 50%!important}.sheen{-webkit-mask-position:50% 50%!important;mask-position:50% 50%!important}}
-.intro{position:relative;height:195vh;height:195svh;padding:0;margin-top:-76px}
+.intro{position:relative;height:145vh;height:145svh;padding:0;margin-top:-76px}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#3a1a08;perspective:1200px}
 .layer{position:absolute;inset:0;background-size:cover;background-position:50% 62%;background-repeat:no-repeat}
 .cam{position:absolute;inset:0;z-index:0;isolation:isolate;will-change:transform;backface-visibility:hidden}
@@ -670,8 +658,6 @@ header .nav{box-shadow:0 0 0 1px rgba(65,105,225,.22),0 20px 40px -20px rgba(0,0
 .stat .live{color:var(--tang)}
 .quote .field input:focus,.quote .field select:focus{border-color:var(--royal-l);background:rgba(65,105,225,.08)}
 #subEmail:focus{border-color:var(--royal-l)}
-.alrt-card{background:linear-gradient(160deg,#202024,#141416);box-shadow:0 0 0 1px rgba(65,105,225,.3),0 30px 90px rgba(0,0,0,.7),0 0 120px -40px rgba(65,105,225,.5)}
-.alrt-card::before{content:"";position:absolute;left:30px;right:30px;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--royal),var(--tang))}
 .ck{box-shadow:0 0 0 1px rgba(65,105,225,.25),0 20px 60px rgba(0,0,0,.6)}
 .flegal a:hover,.flegal button:hover{color:var(--tang)}
 ::selection{background:var(--royal);color:#fff}
@@ -704,22 +690,10 @@ h2.sweep{box-shadow:none!important}
 .quote .field input:focus,.quote .field select:focus{border-color:var(--neon);background:rgba(255,140,26,.06)}
 
 /* alerts popup v2: slide-in card, not a blocking modal */
-.alrt{inset:auto 24px 24px auto!important;padding:0!important;background:none!important;display:block!important;width:min(400px,calc(100vw - 32px));animation:none!important}
-.alrt[hidden]{display:none!important}
-.alrt-card{max-width:none!important;padding:26px 24px 20px!important;border-radius:22px!important;background:linear-gradient(160deg,#202024,#121214)!important;box-shadow:0 0 0 1px rgba(255,140,26,.55),0 0 50px -14px rgba(255,140,26,.5),0 30px 80px rgba(0,0,0,.75)!important;animation:alrtUp .6s cubic-bezier(.2,.8,.2,1)!important}
-.alrt-card::before{background:linear-gradient(90deg,#ff8c1a,#ffb066)!important}
-.alrt-card h3{font-size:28px!important;margin:8px 0 8px!important}
-.alrt-p{font-size:14.5px!important;margin:0 0 14px!important}
-.alrt .kicker{color:#ff8c1a!important}
-.alrt-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
-.alrt-chips button{border:0;cursor:pointer;padding:9px 13px;border-radius:999px;background:#151517;color:#cfcbc2;font:600 12.5px/1 Manrope,sans-serif;box-shadow:0 0 0 1px rgba(255,255,255,.14);transition:all .2s}
-.alrt-chips button.on{background:rgba(255,140,26,.14);color:#fff;box-shadow:0 0 0 1px #ff8c1a}
-.alrt-chips button.on::before{content:"\2713\00a0";color:#ff8c1a}
 #subBtn{background:#ff8c1a!important;color:#0d0d0f!important;box-shadow:none!important}
 #subEmail:focus{border-color:#ff8c1a!important}
-.alrt-later{border:0;background:none;padding:0;color:var(--grey);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @keyframes alrtUp{from{opacity:0;transform:translateY(30px) scale(.98)}to{opacity:1;transform:none}}
-@media (max-width:640px){.alrt{inset:auto 10px calc(78px + env(safe-area-inset-bottom)) 10px!important;width:auto}.alrt-card h3{font-size:24px!important}}
+@media (max-width:640px){}
 .rev-top.few .rev-score,.rev-top.few .rev-bars{display:none!important}.rev-top.few{justify-content:flex-start}.rev-top.few:has(#revOpen[hidden]){display:none!important}
 </style>
 
@@ -734,7 +708,6 @@ section[id]{scroll-margin-top:84px}
 .vr video,.door img,.dimg,.dimg2,.dimg3,.dimg4,.dimg5{backface-visibility:hidden}
 .head h2.sweep{font:500 clamp(42px,5.4vw,74px)/1.02 "Cormorant Garamond",Georgia,serif;letter-spacing:-.012em}
 .rev-top.none .rev-score,.rev-top.none .rev-bars{display:none}.rev-top.none{justify-content:flex-start}
-.alrt{z-index:2147483000!important}
 .paths{padding-top:clamp(56px,8vw,110px)}
 .phead{text-align:center;max-width:760px;margin:0 auto}
 .pk{display:inline-flex;align-items:center;gap:14px;font:600 11px/1 Manrope,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#ff9a3c;margin:0}
@@ -986,6 +959,34 @@ section[id]{scroll-margin-top:84px}
 .rcpt .tot{font-weight:800;font-size:13px;border:0}.rcpt .tot span:last-child{color:#c25f00}
 .rcpt .bc{height:16px;margin-top:6px;border:0;background:repeating-linear-gradient(90deg,#1a1a1a 0 2px,transparent 2px 4px,#1a1a1a 4px 5px,transparent 5px 8px)}
 .rl-grid.go .rcpt{transform:rotate(-3deg);opacity:1}
+
+/* static testimonials */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px}
+.tcard{margin:0;display:grid;gap:22px;align-content:space-between;padding:clamp(22px,2.4vw,30px);border-radius:22px;background:linear-gradient(160deg,#1b1b1f,#121214);box-shadow:0 0 0 1px var(--hair),inset 0 1px 0 rgba(255,255,255,.05)}
+.tcard blockquote{margin:0;font-size:17px;line-height:1.5;color:var(--ink)}
+.tcard figcaption{display:grid;gap:4px;padding-top:16px;border-top:1px solid var(--hair)}
+.tcard figcaption b{font-size:15px;color:var(--ink)}.tcard figcaption span{font-size:13.5px;color:var(--grey)}
+@media (max-width:860px){.tgrid{grid-template-columns:1fr;gap:12px}.tcard blockquote{font-size:16px}}
+
+/* cookie choice: small, out of the way of the hero buttons and the sticky bar */
+.ck{left:24px!important;right:auto!important;margin:0!important;max-width:380px;padding:14px 16px!important;gap:10px!important;font-size:13px}
+.ck .pill{height:38px;padding:0 14px;font-size:13px}
+@media (max-width:820px){.ck{left:12px!important;right:12px!important;max-width:none;bottom:calc(76px + env(safe-area-inset-bottom))!important;padding:12px 14px!important}.ck p{font-size:12.5px;line-height:1.45;margin:0}}
+
+/* hero copy visible on the first screen */
+.hero-foot{gap:10px;padding-top:120px;bottom:0!important;padding-bottom:clamp(22px,4vh,40px);background:linear-gradient(180deg,transparent,rgba(10,10,12,.55) 45%,rgba(10,10,12,.85))}
+.intro .hero-h{margin:0;font:800 clamp(30px,3.6vw,54px)/1.02 var(--display);text-transform:uppercase;letter-spacing:-.005em;color:#f5f2ea;text-wrap:balance;max-width:16ch}
+.hero-trust{margin:0 0 6px;font-size:clamp(13px,1.1vw,15px);color:rgba(245,242,234,.82);letter-spacing:.01em}
+.intro .ctas{display:flex!important;gap:12px;flex-wrap:wrap;justify-content:center}
+@media (max-width:860px){
+  .hero-foot{padding-bottom:calc(84px + env(safe-area-inset-bottom));padding-top:90px;gap:8px}
+  .intro .hero-h{font-size:clamp(28px,8.2vw,36px);max-width:15ch}
+  body:not(.pasthero) .pa-btn{opacity:0!important;pointer-events:none!important}
+  .hero-trust{font-size:12.5px}
+  .intro .ctas .pill,.intro .ctas .arrow{height:44px;font-size:14px}
+  .scrollcue{display:none!important}
+}
+.direct strong a{color:inherit;text-decoration:none}.direct strong a:hover{color:var(--tang)}
 </style>
 </head>
 <body>
@@ -1005,8 +1006,8 @@ section[id]{scroll-margin-top:84px}
       <div class="povmark" id="povMark" aria-hidden="true">
         <span class="pm-top"></span><span class="pm-right"></span><span class="pm-bottom"></span><span class="pm-l1"></span><span class="pm-l2"></span>
       </div>
-      <div class="hero-copy sr" id="heroCopy">
-        <h1 id="heroH1"><span>Stock that</span><span>sells before</span><span>the viewing.</span></h1>
+      <div class="hero-copy sr" id="heroCopy" aria-hidden="true">
+        <div id="heroH1"><span>Stock that</span><span>sells before</span><span>the viewing.</span></div>
       </div>
       <div class="eco" id="eco" aria-label="The POV group">
         <svg class="eco-ring" id="ecoRing"><ellipse class="r1"/><ellipse class="r2"/></svg>
@@ -1016,7 +1017,8 @@ section[id]{scroll-margin-top:84px}
       <div class="tilt" id="tilt"><div class="layer car" id="carL" role="img" aria-label="Silver Porsche photographed front-on in a studio"><span class="sheen"></span></div></div>
       </div>
       <div class="hero-foot" id="heroFoot">
-        
+        <h1 class="hero-h">Stock that sells before the viewing.</h1>
+        <p class="hero-trust">100+ dealerships · all 9 provinces · edited within 24 hours</p>
         <div class="ctas">
           <a class="pill solid" href="#contact" data-cta="quote" data-place="hero">Get a quote <i>→</i></a>
           <a class="arrow" href="https://wa.me/27786880944?text=Hi%20POV%2C%20I%27d%20like%20a%20quote%20for%20our%20dealership." target="_blank" rel="noopener" data-cta="whatsapp" data-place="hero">WhatsApp us <i>↗</i></a>
@@ -1031,7 +1033,6 @@ section[id]{scroll-margin-top:84px}
   <div class="marquee" aria-label="Clients">
     <div class="track">
       <span>Hatfield Motor Group</span><span>McCarthy Group</span><span>Fouché Motors Sandton</span><span>Ferrari Johannesburg</span><span>GAC &amp; JMC South Africa</span><span>Audi Centre Hatfield</span><span>Hatfield VW Bryanston</span><span>Hatfield VW Pretoria</span><span>Jetour Menlyn</span><span>Audi</span><span>Volkswagen</span><span>Jetour</span><span>Haval</span><span>Ford</span><span>Omoda &amp; Jaecoo</span><span>iCAUR</span><span>MG</span><span>Geely</span><span>Mazda</span><span>Chery</span><span>Lepas</span><span>Mahindra</span><span>Suzuki</span><span>VW Commercial</span>
-      <span aria-hidden="true">Hatfield Motor Group</span><span aria-hidden="true">McCarthy Group</span><span aria-hidden="true">Fouché Motors Sandton</span><span aria-hidden="true">Ferrari Johannesburg</span><span aria-hidden="true">GAC &amp; JMC South Africa</span><span aria-hidden="true">Audi Centre Hatfield</span><span aria-hidden="true">Hatfield VW Bryanston</span><span aria-hidden="true">Hatfield VW Pretoria</span><span aria-hidden="true">Jetour Menlyn</span><span aria-hidden="true">Audi</span><span aria-hidden="true">Volkswagen</span><span aria-hidden="true">Jetour</span><span aria-hidden="true">Haval</span><span aria-hidden="true">Ford</span><span aria-hidden="true">Omoda &amp; Jaecoo</span><span aria-hidden="true">iCAUR</span><span aria-hidden="true">MG</span><span aria-hidden="true">Geely</span><span aria-hidden="true">Mazda</span><span aria-hidden="true">Chery</span><span aria-hidden="true">Lepas</span><span aria-hidden="true">Mahindra</span><span aria-hidden="true">Suzuki</span><span aria-hidden="true">VW Commercial</span>
     </div>
   </div>
 
@@ -1085,7 +1086,7 @@ section[id]{scroll-margin-top:84px}
 
   <section id="reels" class="vreels-sec">
     <div class="wrap"><div class="head rv"><h2 class="sweep">POV reels</h2><p>Videos we've made for dealerships. Tap for sound.</p></div></div>
-    <div class="vreels"><div class="vr-track" id="vrTrack"><figure class="vr" data-src="vid/reels/fouche-motors-rolls-royce-2.mp4"><video muted playsinline loop preload="none" poster="vid/reels/fouche-motors-rolls-royce-2.jpg"></video><button class="vr-snd" type="button" aria-label="Sound on"></button><figcaption><b>Fouche Motors</b>Rolls-Royce</figcaption></figure><figure class="vr" data-src="vid/reels/jetour-menlyn-jetour-t2-aspire-2.mp4"><video muted playsinline loop preload="none" poster="vid/reels/jetour-menlyn-jetour-t2-aspire-2.webp"></video><button class="vr-snd" type="button" aria-label="Sound on"></button><figcaption><b>Jetour Menlyn</b>Jetour T2 Aspire</figcaption></figure><figure class="vr" data-src="vid/reels/0513-2.mp4"><video muted playsinline loop preload="none" poster="vid/reels/0513-2.webp"></video><button class="vr-snd" type="button" aria-label="Sound on"></button><figcaption><b>Private client</b>Porsche 911 GT3 RS</figcaption></figure><figure class="vr" data-src="vid/reels/hatfield-vw-pretoria-alechia-car-surprise-2.mp4"><video muted playsinline loop preload="none" poster="vid/reels/hatfield-vw-pretoria-alechia-car-surprise-2.jpg"></video><button class="vr-snd" type="button" aria-label="Sound on"></button><figcaption><b>Hatfield VW Pretoria</b>Alechia’s car surprise</figcaption></figure><figure class="vr" data-src="vid/reels/audi-rs3-the-sportiest-in-its-class-2.mp4"><video muted playsinline loop preload="none" poster="vid/reels/audi-rs3-the-sportiest-in-its-class-2.jpg"></video><button class="vr-snd" type="button" aria-label="Sound on"></button><figcaption><b>Audi</b>RS3 · The sportiest in its class</figcaption></figure><figure class="vr" data-src="vid/reels/byd-menlyn-byd-sealion-8.mp4"><video muted playsinline loop preload="none" poster="vid/reels/byd-menlyn-byd-sealion-8.jpg"></video><button class="vr-snd" type="button" aria-label="Sound on"></button><figcaption><b>BYD Menlyn</b>BYD Sealion 8</figcaption></figure><figure class="vr" data-src="vid/reels/omoda-jaecoo-waterfall-what-you-need.mp4"><video muted playsinline loop preload="none" poster="vid/reels/omoda-jaecoo-waterfall-what-you-need.jpg"></video><button class="vr-snd" type="button" aria-label="Sound on"></button><figcaption><b>Omoda &amp; Jaecoo Waterfall</b>What you need</figcaption></figure><figure class="vr" data-src="vid/reels/vw-hatfield-pretoria-how-often-do-i-need-to-service-my-vw.mp4"><video muted playsinline loop preload="none" poster="vid/reels/vw-hatfield-pretoria-how-often-do-i-need-to-service-my-vw.jpg"></video><button class="vr-snd" type="button" aria-label="Sound on"></button><figcaption><b>Hatfield VW Pretoria</b>How often should I service my VW?</figcaption></figure><figure class="vr" data-src="vid/reels/audi-q5.mp4"><video muted playsinline loop preload="none" poster="vid/reels/audi-q5.jpg"></video><button class="vr-snd" type="button" aria-label="Sound on"></button><figcaption><b>Audi</b>Q5</figcaption></figure><figure class="vr" data-src="vid/reels/vw-wonderboom-sondela-bakkie-suv-fest-vertical.mp4"><video muted playsinline loop preload="none" poster="vid/reels/vw-wonderboom-sondela-bakkie-suv-fest-vertical.webp"></video><button class="vr-snd" type="button" aria-label="Sound on"></button><figcaption><b>VW Wonderboom</b>Sondela Bakkie &amp; SUV Fest</figcaption></figure><figure class="vr" data-src="vid/reels/audi-s3-respect-is-earned.mp4"><video muted playsinline loop preload="none" poster="vid/reels/audi-s3-respect-is-earned.jpg"></video><button class="vr-snd" type="button" aria-label="Sound on"></button><figcaption><b>Audi</b>S3 · Respect is earned</figcaption></figure><figure class="vr" data-src="vid/reels/audi-a5-sedan-premium-category-winner-2027.mp4"><video muted playsinline loop preload="none" poster="vid/reels/audi-a5-sedan-premium-category-winner-2027.jpg"></video><button class="vr-snd" type="button" aria-label="Sound on"></button><figcaption><b>Audi</b>A5 Sedan · Premium category winner</figcaption></figure></div>
+    <div class="vreels"><div class="vr-track" id="vrTrack"><figure class="vr" data-src="vid/reels/fouche-motors-rolls-royce-2.mp4"><video muted playsinline loop preload="none" poster="vid/reels/fouche-motors-rolls-royce-2.jpg"></video><button class="vr-snd" type="button" aria-label="Sound on"></button><figcaption><b>Fouché Motors</b>Rolls-Royce</figcaption></figure><figure class="vr" data-src="vid/reels/jetour-menlyn-jetour-t2-aspire-2.mp4"><video muted playsinline loop preload="none" poster="vid/reels/jetour-menlyn-jetour-t2-aspire-2.webp"></video><button class="vr-snd" type="button" aria-label="Sound on"></button><figcaption><b>Jetour Menlyn</b>Jetour T2 Aspire</figcaption></figure><figure class="vr" data-src="vid/reels/0513-2.mp4"><video muted playsinline loop preload="none" poster="vid/reels/0513-2.webp"></video><button class="vr-snd" type="button" aria-label="Sound on"></button><figcaption><b>Private client</b>Porsche 911 GT3 RS</figcaption></figure><figure class="vr" data-src="vid/reels/hatfield-vw-pretoria-alechia-car-surprise-2.mp4"><video muted playsinline loop preload="none" poster="vid/reels/hatfield-vw-pretoria-alechia-car-surprise-2.jpg"></video><button class="vr-snd" type="button" aria-label="Sound on"></button><figcaption><b>Hatfield VW Pretoria</b>Alechia’s car surprise</figcaption></figure><figure class="vr" data-src="vid/reels/audi-rs3-the-sportiest-in-its-class-2.mp4"><video muted playsinline loop preload="none" poster="vid/reels/audi-rs3-the-sportiest-in-its-class-2.jpg"></video><button class="vr-snd" type="button" aria-label="Sound on"></button><figcaption><b>Audi</b>RS3 · The sportiest in its class</figcaption></figure><figure class="vr" data-src="vid/reels/byd-menlyn-byd-sealion-8.mp4"><video muted playsinline loop preload="none" poster="vid/reels/byd-menlyn-byd-sealion-8.jpg"></video><button class="vr-snd" type="button" aria-label="Sound on"></button><figcaption><b>BYD Menlyn</b>BYD Sealion 8</figcaption></figure><figure class="vr" data-src="vid/reels/omoda-jaecoo-waterfall-what-you-need.mp4"><video muted playsinline loop preload="none" poster="vid/reels/omoda-jaecoo-waterfall-what-you-need.jpg"></video><button class="vr-snd" type="button" aria-label="Sound on"></button><figcaption><b>Omoda &amp; Jaecoo Waterfall</b>What you need</figcaption></figure><figure class="vr" data-src="vid/reels/vw-hatfield-pretoria-how-often-do-i-need-to-service-my-vw.mp4"><video muted playsinline loop preload="none" poster="vid/reels/vw-hatfield-pretoria-how-often-do-i-need-to-service-my-vw.jpg"></video><button class="vr-snd" type="button" aria-label="Sound on"></button><figcaption><b>Hatfield VW Pretoria</b>How often should I service my VW?</figcaption></figure><figure class="vr" data-src="vid/reels/audi-q5.mp4"><video muted playsinline loop preload="none" poster="vid/reels/audi-q5.jpg"></video><button class="vr-snd" type="button" aria-label="Sound on"></button><figcaption><b>Audi</b>Q5</figcaption></figure><figure class="vr" data-src="vid/reels/vw-wonderboom-sondela-bakkie-suv-fest-vertical.mp4"><video muted playsinline loop preload="none" poster="vid/reels/vw-wonderboom-sondela-bakkie-suv-fest-vertical.webp"></video><button class="vr-snd" type="button" aria-label="Sound on"></button><figcaption><b>VW Wonderboom</b>Sondela Bakkie &amp; SUV Fest</figcaption></figure><figure class="vr" data-src="vid/reels/audi-s3-respect-is-earned.mp4"><video muted playsinline loop preload="none" poster="vid/reels/audi-s3-respect-is-earned.jpg"></video><button class="vr-snd" type="button" aria-label="Sound on"></button><figcaption><b>Audi</b>S3 · Respect is earned</figcaption></figure><figure class="vr" data-src="vid/reels/audi-a5-sedan-premium-category-winner-2027.mp4"><video muted playsinline loop preload="none" poster="vid/reels/audi-a5-sedan-premium-category-winner-2027.jpg"></video><button class="vr-snd" type="button" aria-label="Sound on"></button><figcaption><b>Audi</b>A5 Sedan · Premium category winner</figcaption></figure></div>
       <div class="wrap vr-ctrl"><button type="button" id="vrPrev" aria-label="Previous reels">←</button><button type="button" id="vrNext" aria-label="Next reels">→</button></div></div>
   </section>
 
@@ -1100,12 +1101,6 @@ section[id]{scroll-margin-top:84px}
           <article class="dcard" data-slug="program" id="pov-program"><span class="hub-tag">Dealership content system</span><h3><span>POV</span> Program</h3><p>A content system for dealership salespeople. Plan, shoot and post every day without running out of ideas.</p><ul><li>Daily content plans per salesperson</li><li>Built for SA dealerships</li><li>Run from your phone</li></ul><a class="pill solid div-go" href="program/">Explore POV Program <i>→</i></a></article>
           <article class="dcard" data-slug="growth" id="pov-growth"><span class="hub-tag">Camera &amp; client skills</span><h3><span>POV</span> Growth</h3><p>A practical guideline to sharpen your camera and client skills, earn more from your content and put it to work in your life.</p><ul><li>The POV Package: Robert&#39;s full course</li><li>Phone, camera, social media &amp; Meta ads</li><li>R1 999 once-off</li></ul><a class="pill solid div-go" href="divisions/growth.html">Explore POV Growth <i>→</i></a></article>
           <article class="dcard" data-slug="meta" id="pov-meta"><span class="hub-tag">Meta ads for leads</span><h3><span>POV</span> Meta</h3><p class="partner">In partnership with <b>ConversionCo</b></p><p>Meta ads that bring in leads for dealerships and sales for Shopify businesses.</p><ul><li>Lead campaigns for dealerships</li><li>Sales campaigns for Shopify stores</li><li>Creative shot by POV</li></ul><a class="pill solid div-go" href="divisions/meta.html">Explore POV Meta <i>→</i></a></article>
-          <article class="dcard" data-slug="media" aria-hidden="true"><span class="hub-tag">Photography, video &amp; content</span><h3><span>POV</span> Media</h3><p>Stock imagery, video and content for dealerships. Shot on your floor and delivered edited within 24 hours.</p><ul><li>Launch, Impact and Daily packages</li><li>Stock, video, content and events</li><li>Edited stock within 24 hours</li></ul><a class="pill solid div-go" href="divisions/media.html" tabindex="-1">Explore POV Media <i>→</i></a></article>
-          <article class="dcard" data-slug="performance" aria-hidden="true"><span class="hub-tag">Sales coaching</span><h3><span>POV</span> Performance</h3><p class="partner">Powered by <b>MiLife</b></p><p>Dealership sales coaching that builds the best version of every salesperson, not just better closers.</p><ul><li>On-floor coaching for sales teams</li><li>Built for dealership departments</li><li>Now running at Hatfield VW Pretoria</li></ul><a class="pill solid div-go" href="divisions/performance.html" tabindex="-1">Explore POV Performance <i>→</i></a></article>
-          <article class="dcard" data-slug="collection" aria-hidden="true"><span class="hub-tag">Clothing range</span><h3><span>POV</span> Collection</h3><p>The POV clothing range. Clean, minimal pieces for the people behind the camera and on the floor.</p><ul><li>The Frame Tee, now R599 (was R749.99)</li><li>Executive, Ivory &amp; Greyston ranges</li><li>Sizes S to XL</li></ul><a class="pill solid div-go" href="divisions/collection.html" tabindex="-1">Explore POV Collection <i>→</i></a></article>
-          <article class="dcard" data-slug="program" aria-hidden="true"><span class="hub-tag">Dealership content system</span><h3><span>POV</span> Program</h3><p>A content system for dealership salespeople. Plan, shoot and post every day without running out of ideas.</p><ul><li>Daily content plans per salesperson</li><li>Built for SA dealerships</li><li>Run from your phone</li></ul><a class="pill solid div-go" href="program/" tabindex="-1">Explore POV Program <i>→</i></a></article>
-          <article class="dcard" data-slug="growth" aria-hidden="true"><span class="hub-tag">Camera &amp; client skills</span><h3><span>POV</span> Growth</h3><p>A practical guideline to sharpen your camera and client skills, earn more from your content and put it to work in your life.</p><ul><li>The POV Package: Robert&#39;s full course</li><li>Phone, camera, social media &amp; Meta ads</li><li>R1 999 once-off</li></ul><a class="pill solid div-go" href="divisions/growth.html" tabindex="-1">Explore POV Growth <i>→</i></a></article>
-          <article class="dcard" data-slug="meta" aria-hidden="true"><span class="hub-tag">Meta ads for leads</span><h3><span>POV</span> Meta</h3><p class="partner">In partnership with <b>ConversionCo</b></p><p>Meta ads that bring in leads for dealerships and sales for Shopify businesses.</p><ul><li>Lead campaigns for dealerships</li><li>Sales campaigns for Shopify stores</li><li>Creative shot by POV</li></ul><a class="pill solid div-go" href="divisions/meta.html" tabindex="-1">Explore POV Meta <i>→</i></a></article>
         </div>
         <div class="car-ctrl"><button type="button" id="hubPrev" aria-label="Previous division">←</button><button type="button" id="hubNext" aria-label="Next division">→</button></div>
       </div>
@@ -1114,31 +1109,22 @@ section[id]{scroll-margin-top:84px}
 
   <section id="reviews">
     <div class="wrap">
-      <div class="head rv"><h2 class="sweep">Client reviews</h2><p>What dealerships and clients say about working with POV.</p></div>
-      <div class="rev-top rv none few">
-        <div class="rev-score"><b id="revAvg">0.0</b><div><div class="stars big" id="revStars" aria-hidden="true"></div><span id="revCount">No reviews yet</span></div></div>
-        <div class="rev-bars" id="revBars"></div>
-        <button class="pill solid" type="button" id="revOpen">Write a review <i>→</i></button>
+      <div class="head rv"><h2 class="sweep">What our clients say</h2><p>Dealerships and salespeople on working with POV.</p></div>
+      <!-- Replace each [PLACEHOLDER] with a real client's words, name, role and dealership (with their permission). -->
+      <div class="tgrid rv">
+        <figure class="tcard">
+          <blockquote>“[CLIENT QUOTE]”</blockquote>
+          <figcaption><b>[CLIENT NAME]</b><span>[ROLE] · [DEALERSHIP]</span></figcaption>
+        </figure>
+        <figure class="tcard">
+          <blockquote>“[CLIENT QUOTE]”</blockquote>
+          <figcaption><b>[CLIENT NAME]</b><span>[ROLE] · [DEALERSHIP]</span></figcaption>
+        </figure>
+        <figure class="tcard">
+          <blockquote>“[CLIENT QUOTE]”</blockquote>
+          <figcaption><b>[CLIENT NAME]</b><span>[ROLE] · [DEALERSHIP]</span></figcaption>
+        </figure>
       </div>
-      <form class="rev-form slab" id="revForm" hidden novalidate>
-        <div class="rev-rate" role="radiogroup" aria-label="Your rating">
-          <span class="lbl">Your rating</span>
-          <div class="rate-pick" id="ratePick">
-            <button type="button" role="radio" aria-checked="false" data-v="1" aria-label="1 star">★</button><button type="button" role="radio" aria-checked="false" data-v="2" aria-label="2 stars">★</button><button type="button" role="radio" aria-checked="false" data-v="3" aria-label="3 stars">★</button><button type="button" role="radio" aria-checked="false" data-v="4" aria-label="4 stars">★</button><button type="button" role="radio" aria-checked="false" data-v="5" aria-label="5 stars">★</button>
-          </div>
-        </div>
-        <div class="two">
-          <div class="field"><label for="rv-name">Your name</label><input id="rv-name" maxlength="60" autocomplete="name"></div>
-          <div class="field"><label for="rv-co">Dealership or business</label><input id="rv-co" maxlength="80" autocomplete="organization"></div>
-        </div>
-        <div class="field"><label for="rv-div">Division</label><select id="rv-div"><option>POV Media</option><option>POV Performance</option><option>POV Collection</option><option>POV Program</option><option>POV Growth</option><option>POV Meta</option></select></div>
-        <div class="field"><label for="rv-title">Headline</label><input id="rv-title" maxlength="80" placeholder="Sum it up in a few words"></div>
-        <div class="field"><label for="rv-text">Your review</label><textarea id="rv-text" maxlength="800" rows="4" placeholder="How was it working with POV?"></textarea></div>
-        <p class="rev-legal">Your name, business and review are shown publicly. See our <a href="legal.html#terms">Terms</a> and <a href="legal.html#privacy">Privacy policy</a>.</p>
-        <p class="rev-msg" id="revMsg" aria-live="polite"></p>
-        <div class="rev-actions"><button class="pill solid" type="submit" id="revSubmit">Post review <i>→</i></button><button class="arrow" type="button" id="revCancel">Cancel</button></div>
-      </form>
-      <div class="rev-list" id="revList"><div class="rev-empty" id="revEmpty"><span>Worked with POV? Tell other dealerships how it went.</span><button class="pill solid" type="button" id="revOpen2">Write a review <i>→</i></button></div></div>
     </div>
   </section>
 
@@ -1168,8 +1154,8 @@ section[id]{scroll-margin-top:84px}
           <div class="row"><a class="pill solid" id="done-wa" href="https://wa.me/27786880944" target="_blank" rel="noopener">Send on WhatsApp <i>↗</i></a><button class="arrow" type="button" id="again">Edit details</button></div>
         </div>
         <div class="direct">
-          <div><small>Cell &amp; WhatsApp</small><strong>078 688 0944</strong><button class="copy" type="button" data-copy="078 688 0944">Copy</button></div>
-          <div><small>Email</small><strong>info@povholdings.co.za</strong><button class="copy" type="button" data-copy="info@povholdings.co.za">Copy</button></div>
+          <div><small>Cell &amp; WhatsApp</small><strong><a href="tel:+27786880944" data-cta="call" data-place="contact">078 688 0944</a></strong><button class="copy" type="button" data-copy="078 688 0944">Copy</button></div>
+          <div><small>Email</small><strong><a href="mailto:info@povholdings.co.za">info@povholdings.co.za</a></strong><button class="copy" type="button" data-copy="info@povholdings.co.za">Copy</button></div>
           <div><small>Coverage</small><strong>All 9 provinces</strong></div>
         </div>
       </div>
@@ -1178,23 +1164,8 @@ section[id]{scroll-margin-top:84px}
 </main>
 
 <footer>
-  <div class="wrap fwrap"><span>© 2026 POV Holdings</span><nav class="flegal" aria-label="Legal"><a href="legal.html#terms">Terms</a><a href="legal.html#privacy">Privacy</a><a href="legal.html#cookies">Cookies</a><a href="legal.html#refunds">Refunds</a><button type="button" id="subOpen">Get updates</button><button type="button" id="ckOpen">Cookie settings</button></nav></div>
+  <div class="wrap fwrap"><span>© 2026 POV Holdings</span><nav class="flegal" aria-label="Legal"><a href="legal.html#terms">Terms</a><a href="legal.html#privacy">Privacy</a><a href="legal.html#cookies">Cookies</a><a href="legal.html#refunds">Refunds</a><button type="button" id="ckOpen">Cookie settings</button></nav></div>
 </footer>
-<div class="alrt" id="sub" role="dialog" aria-modal="false" aria-labelledby="subH" hidden>
-  <div class="alrt-card">
-    <button class="alrt-x" type="button" id="subX" aria-label="Close">×</button>
-    <p class="kicker">POV alerts</p>
-    <h3 id="subH">Be first to know.</h3>
-    <p class="alrt-p">Pick what you care about. Only the news that matters to you, straight to your inbox.</p>
-    <div class="alrt-chips" role="group" aria-label="I want updates on"><button type="button" class="on" aria-pressed="true" data-i="dealership">Dealership services</button><button type="button" aria-pressed="false" data-i="sales">Salesperson tips &amp; course</button><button type="button" aria-pressed="false" data-i="drops">Collection drops</button></div>
-    <form id="subForm" novalidate>
-      <input id="subEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" aria-label="Email address" maxlength="120">
-      <button class="pill solid" type="submit" id="subBtn">Notify me <i>→</i></button>
-    </form>
-    <p class="alrt-msg" id="subMsg" aria-live="polite"></p>
-    <p class="alrt-fine"><button type="button" class="alrt-later" id="subLater">Not now</button> · Unsubscribe any time. See our <a href="legal.html#privacy">Privacy policy</a>.</p>
-  </div>
-</div>
 <div class="ck" id="ck" role="dialog" aria-label="Cookie choice" hidden>
   <p>We use essential cookies to run the site and, with your OK, analytics and ad cookies (Google and Meta) to improve it. <a href="legal.html#cookies">Learn more</a></p>
   <div class="ck-row"><button class="pill" type="button" data-ck="essential">Essential only</button><button class="pill solid" type="button" data-ck="all">Accept</button></div>
@@ -1217,39 +1188,9 @@ section[id]{scroll-margin-top:84px}
   const ck=document.getElementById('ck');
   const loadGA=()=>{window.povTrack&&window.povTrack()};
   let consent=null;try{consent=localStorage.getItem('pov_consent')}catch(_){}
-  if(consent==='all')loadGA();else if(!consent)setTimeout(()=>{ck.hidden=false},1200);
+  if(consent==='all')loadGA();else if(!consent){let shown=false;const show=()=>{if(shown)return;shown=true;ck.hidden=false;removeEventListener('scroll',onS)};const onS=()=>{if(scrollY>innerHeight*1.2)show()};addEventListener('scroll',onS,{passive:true});setTimeout(show,15000)}
   ck.addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(!b)return;try{localStorage.setItem('pov_consent',b.dataset.ck)}catch(_){}ck.hidden=true;track('cookie_consent',{choice:b.dataset.ck});if(b.dataset.ck==='all')loadGA()});
   document.getElementById('ckOpen').addEventListener('click',()=>{ck.hidden=false});
-
-  // email alerts sign-up: shown once on entry, stored in the site's database
-  (function(){
-    const box=document.getElementById('sub'),f=document.getElementById('subForm'),inp=document.getElementById('subEmail'),msg=document.getElementById('subMsg'),btn=document.getElementById('subBtn');
-    const get=k=>{try{return localStorage.getItem(k)}catch(_){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
-    let last=null;const open=()=>{last=document.activeElement;box.hidden=false;setTimeout(()=>inp.focus({preventScroll:true}),350)};
-    const close=()=>{box.hidden=true;if(get('pov_sub')!=='yes')put('pov_sub_later',String(Date.now()));if(last&&last.focus)last.focus({preventScroll:true})};
-    const later=+get('pov_sub_later')||0;
-    if(get('pov_sub')!=='yes'&&Date.now()-later>7*864e5){let fired=false;const sc=()=>{const r=document.getElementById('reviews');if(r&&r.getBoundingClientRect().top<innerHeight)fire()};const fire=()=>{if(fired)return;const ckb=document.getElementById('ck');if(ckb&&!ckb.hidden){setTimeout(fire,4000);return}fired=true;removeEventListener('scroll',sc);open()};setTimeout(fire,35000);addEventListener('scroll',sc,{passive:true})}
-    document.getElementById('subX').addEventListener('click',close);document.getElementById('subLater').addEventListener('click',close);
-    box.querySelectorAll('.alrt-chips button').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'))}));
-    box.addEventListener('click',e=>{if(e.target===box)close()});
-    addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close()});
-    document.getElementById('subOpen').addEventListener('click',open);
-    f.addEventListener('submit',async e=>{
-      e.preventDefault();msg.className='alrt-msg';
-      const em=inp.value.trim().toLowerCase();
-      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){msg.className='alrt-msg err';msg.textContent='Please enter a valid email address.';inp.focus();return}
-      btn.disabled=true;msg.textContent='Saving…';
-      let ok=false;
-      try{const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
-        const id=db&&user?await user.id():null;
-        if(id){await db.doc('subscribers/'+id).set({email:em,interests:[...box.querySelectorAll('.alrt-chips .on')].map(b=>b.dataset.i),source:'site-popup',consent:true,page:location.pathname,attr:attr,createdAt:Date.now()});ok=true}
-      }catch(_){}
-      btn.disabled=false;
-      if(ok){put('pov_sub','yes');track('newsletter_signup',{place:'popup'});f.hidden=true;msg.textContent="You're in. POV will email you new updates and alerts.";setTimeout(()=>{box.hidden=true},2600)}
-      else{msg.className='alrt-msg';msg.innerHTML='Almost there. <a href="mailto:info@povholdings.co.za?subject=Subscribe%20me%20to%20POV%20updates&body='+encodeURIComponent(em+' | '+[...box.querySelectorAll('.alrt-chips .on')].map(b=>b.textContent).join(', '))+'" style="color:#ff8c1a;text-decoration:underline">Tap to confirm by email</a>.'}
-    });
-  })();
-
 
   // Where are you headed: whole panel clickable, videos play in view
   (function(){
@@ -1328,6 +1269,12 @@ section[id]{scroll-margin-top:84px}
     document.getElementById('vrPrev').addEventListener('click',()=>tr.scrollBy({left:-step()*2,behavior:'smooth'}));
     document.getElementById('vrNext').addEventListener('click',()=>tr.scrollBy({left:step()*2,behavior:'smooth'}));
   })();
+
+  // phones: keep the Ask POV button off the hero buttons until the visitor scrolls
+  (function(){const f=()=>document.body.classList.toggle('pasthero',scrollY>innerHeight*.6);addEventListener('scroll',f,{passive:true});f()})();
+
+  // client strip: second copy for the seamless loop, built from the one list
+  (function(){const t=document.querySelector('.marquee .track');if(!t)return;[...t.children].forEach(n=>{const k=n.cloneNode(true);k.setAttribute('aria-hidden','true');t.appendChild(k)})})();
 
   // whole division card opens its page (ignores drags)
   (function(){const tr=document.getElementById('carTrack');if(!tr)return;let sx=0,sy=0;
@@ -1635,6 +1582,8 @@ section[id]{scroll-margin-top:84px}
 
   // ---- divisions carousel: drifts slowly and continuously; drag, swipe, trackpad or arrows ----
   (()=>{const car=document.getElementById('hub'),tr=document.getElementById('carTrack');if(!car)return;
+    // the loop needs a second copy of the six cards; build it from the originals so the copy can never differ
+    [...tr.children].forEach(c=>{const k=c.cloneNode(true);k.removeAttribute('id');k.setAttribute('aria-hidden','true');k.setAttribute('inert','');k.querySelectorAll('a,button').forEach(a=>a.tabIndex=-1);tr.appendChild(k)});
     let hold=0,selT=0,x=0,v=0,half=0,drift=reduce?0:-.32,hover=false,drag=false,lastX=0,lastT=0,glide=null,prev=0;
     const cardW=()=>tr.children[0].offsetWidth+22;
     const measure=()=>{half=tr.scrollWidth/2};
@@ -1673,57 +1622,6 @@ section[id]{scroll-margin-top:84px}
     if(/^#pov-/.test(location.hash))setTimeout(()=>pick(location.hash.slice(5),false),900);
     measure();addEventListener('resize',measure);document.fonts&&document.fonts.ready.then(measure);
     requestAnimationFrame(loop);})();
-
-
-  // ---- client reviews (shared, one review per signed-in person; owner can remove) ----
-  (async()=>{const list=document.getElementById('revList'),empty=document.getElementById('revEmpty'),form=document.getElementById('revForm'),msg=document.getElementById('revMsg');
-    const openBtn=document.getElementById('revOpen');
-    document.getElementById('revOpen2').addEventListener('click',()=>{openBtn.click();if(!form.hidden){document.querySelector('.rev-top').classList.remove('none');document.getElementById('revEmpty').hidden=true}else{document.querySelector('.rev-top').classList.remove('none')}});let rating=0,me=null,db=null,user=null,owner=false,rows=[];
-    const picks=[...document.querySelectorAll('#ratePick button')];
-    const paint=v=>picks.forEach(b=>{const on=+b.dataset.v<=v;b.classList.toggle('on',on);b.setAttribute('aria-checked',+b.dataset.v===v?'true':'false')});
-    picks.forEach(b=>{b.addEventListener('click',()=>{rating=+b.dataset.v;paint(rating)});b.addEventListener('mouseenter',()=>paint(+b.dataset.v));b.addEventListener('mouseleave',()=>paint(rating))});
-    const stars=n=>Array.from({length:5},(_,i)=>'<i class="'+(i<Math.round(n)?'on':'')+'">★</i>').join('');
-    const fmtDate=t=>{try{return new Date(t).toLocaleDateString('en-ZA',{day:'numeric',month:'short',year:'numeric'})}catch(_){return''}};
-    const summary=()=>{const n=rows.length,avg=n?rows.reduce((a,r)=>a+r.rating,0)/n:0;document.querySelector('.rev-top').classList.toggle('none',!n);document.querySelector('.rev-top').classList.toggle('few',n<5);
-      document.getElementById('revAvg').textContent=n?avg.toFixed(1):'0.0';document.getElementById('revStars').innerHTML=stars(avg);
-      document.getElementById('revCount').textContent=n?n+(n===1?' review':' reviews'):'No reviews yet';
-      document.getElementById('revBars').innerHTML=[5,4,3,2,1].map(k=>{const c=rows.filter(r=>r.rating===k).length;return '<div><span>'+k+'★</span><span class="bar"><i style="width:'+(n?c/n*100:0)+'%"></i></span><span>'+c+'</span></div>'}).join('')};
-    const render=()=>{list.querySelectorAll('.rev-card').forEach(c=>c.remove());empty.hidden=rows.length>0;
-      rows.forEach(r=>{const c=document.createElement('article');c.className='rev-card';
-        c.innerHTML='<div class="stars"></div><span class="tagd"></span><h3></h3><p></p><footer><span><b></b><span class="co"></span></span><span class="dt"></span></footer>';
-        c.querySelector('.stars').innerHTML=stars(r.rating);c.querySelector('.tagd').textContent=r.division||'';
-        c.querySelector('h3').textContent=r.title||'';c.querySelector('p').textContent=r.text||'';
-        c.querySelector('b').textContent=r.name||'POV client';c.querySelector('.co').textContent=r.company?' · '+r.company:'';
-        c.querySelector('.dt').textContent=fmtDate(r.createdAt);
-        if(owner){const rm=document.createElement('button');rm.className='rm';rm.type='button';rm.textContent='Remove';
-          rm.addEventListener('click',async()=>{if(rm.dataset.sure){try{await db.doc('reviews/'+r.id).delete()}catch(_){rm.textContent='Could not remove'}}else{rm.dataset.sure=1;rm.textContent='Tap again to remove'}});c.querySelector('footer').appendChild(rm)}
-        list.appendChild(c)});summary()};
-    summary();
-    openBtn.addEventListener('click',()=>{form.hidden=false;openBtn.hidden=true;document.getElementById('rv-name').focus()});
-    document.getElementById('revCancel').addEventListener('click',()=>{form.hidden=true;openBtn.hidden=false;msg.textContent=''});
-    try{[db,user]=await Promise.all([claude.use('db'),claude.use('user')])}catch(_){}
-    if(!db||!user){form.addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();if(!rating){msg.textContent='Tap the stars to choose a rating.';return}if(!v('rv-name')||!v('rv-text')){msg.textContent='Add your name and your review.';return}const body='Rating: '+rating+'/5\nName: '+v('rv-name')+'\nBusiness: '+v('rv-co')+'\nDivision: '+v('rv-div')+'\nHeadline: '+v('rv-title')+'\n\n'+v('rv-text');window.open('https://wa.me/27786880944?text='+encodeURIComponent('Hi POV, here is my review:\n\n'+body),'_blank','noopener');msg.textContent='Thank you. Your review opens in WhatsApp; send it and we will publish it.'});return}
-    owner=await user.isOwner().catch(()=>false);me=await user.id().catch(()=>null);
-    const to=setTimeout(()=>{empty.firstChild.textContent='Worked with POV? Tell other dealerships how it went.'},10000);
-    db.collection('reviews').orderBy('createdAt','desc').limit(60).onSnapshot(snap=>{clearTimeout(to);
-      rows=snap.docs.map(d=>Object.assign({id:d.id},d.data())).filter(r=>r.rating>=1&&r.rating<=5);render();
-      const mine=rows.find(r=>r.id===me);if(mine){openBtn.innerHTML='Edit your review <i>→</i>';document.getElementById('rv-name').value=mine.name||'';document.getElementById('rv-co').value=mine.company||'';
-        document.getElementById('rv-title').value=mine.title||'';document.getElementById('rv-text').value=mine.text||'';document.getElementById('rv-div').value=mine.division||'POV Media';rating=mine.rating;paint(rating)}
-    },err=>{clearTimeout(to);empty.firstChild.textContent='Worked with POV? Tell other dealerships how it went.'});
-    form.addEventListener('submit',async e=>{e.preventDefault();
-      const v=id=>document.getElementById(id).value.trim();
-      if(!rating){msg.textContent='Tap the stars to choose a rating.';return}
-      if(!v('rv-name')){msg.textContent='Add your name.';document.getElementById('rv-name').focus();return}
-      if(v('rv-text').length<10){msg.textContent='Write at least a sentence about your experience.';document.getElementById('rv-text').focus();return}
-      if(!me){msg.textContent='Sign in to claude.ai to leave a review.';return}
-      const btn=document.getElementById('revSubmit');btn.disabled=true;msg.textContent='Posting…';
-      const prevRow=rows.find(r=>r.id===me);
-      try{await db.doc('reviews/'+me).set({rating,name:v('rv-name'),company:v('rv-co'),division:v('rv-div'),title:v('rv-title'),text:v('rv-text'),createdAt:prevRow?prevRow.createdAt:Date.now(),updatedAt:Date.now()});
-        msg.textContent='Thank you. Your review is live.';setTimeout(()=>{form.hidden=true;openBtn.hidden=false;msg.textContent=''},1800);track('review_submitted',{rating})}
-      catch(err){msg.textContent=err&&err.code==='invalid-argument'?'Something in the review could not be saved. Shorten it and try again.':'You can view reviews but not post one from this link. Send yours to info@povholdings.co.za.'}
-      finally{btn.disabled=false}});
-  })();
-
 
 
   document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
